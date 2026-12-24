@@ -1,0 +1,134 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PortalDemo from '../components/demos/PortalDemo';
+import { DataFlow } from '../components/demos/PrivacyDemos';
+import { Image, getImage } from 'astro:assets';
+import portalIcon from '../assets/portal.png';
+import { PRODUCT_META } from '../data/product';
+import { withBase } from '../utils/url';
+
+const portalSmall = (await getImage({ src: portalIcon, width: 64, height: 64, format: 'webp' })).src;
+
+const steps = [
+  ['1', 'Send an invite', 'One of you makes an invite code and sends it in any app you already use.'],
+  ['2', 'Paste it', 'The other pastes it, and the reply travels back by itself through a private mailbox. If the relay cannot be reached, you swap a short code by hand instead.'],
+  ['3', 'Keep each other', 'Save a contact after your first connection and from then on you just press Call. Their app rings, and they can Accept, Decline or Ignore.'],
+];
+
+const features = [
+  ['Voice and video', 'Clear calls with Opus audio, and video up to 1080p at 30 frames a second.'],
+  ['Screen sharing', 'Share the whole screen or just one app window, sharp enough to read text.'],
+  ['Chats', 'Reactions, read receipts, and files up to 15 MB, sealed before they leave your PC.'],
+  ['Groups', 'Whoever makes a group is its admin. Remove someone and the group moves to a new key they cannot open.'],
+  ['Group calls', 'Everyone connects directly to everyone. It works well for a handful of people, up to about five.'],
+  ['Listen together', 'Keep two people on the same Spotify song at the same moment, wherever they are.'],
+  ['Blub support', 'In Ivo, ask Blub to message or call anyone in your contacts. She asks before she does.'],
+  ['Small and quiet', 'It lives in the tray, can start with Windows, and works with Ivo and Portal users alike.'],
+];
+
+const network = [
+  ['Calls', 'Calls use WebRTC and are encrypted end to end between the two PCs. A public STUN server only tells each PC its own address, and nothing of the call passes through it.'],
+  ['Messages', 'Messages are sealed with a key before they leave your PC and wait in a mailbox with a random name on public relays (ntfy.sh and Nostr). The relay holds scrambled text for up to 12 hours.'],
+  ['Files', 'Files are sealed the same way and kept for about 3 hours, up to 15 MB.'],
+];
+---
+
+<BaseLayout
+  title="Ivo Portal: calls and chats with friends"
+  description="Ivo Portal is a small Windows app for voice and video calls, screen sharing and messages, straight between you and your friends with no server in the middle."
+>
+  <!-- ============ HERO ============ -->
+  <section class="relative isolate overflow-hidden px-6 pb-24 pt-16 md:pt-24">
+    <div aria-hidden="true" class="hero-grid absolute inset-0 -z-10"></div>
+    <div aria-hidden="true" class="stripes absolute inset-x-0 bottom-0 -z-10 h-[45%] opacity-40"></div>
+    <div class="mx-auto max-w-4xl text-center">
+      <div class="relative mx-auto h-20 w-20">
+        <span aria-hidden="true" class="absolute -inset-6 rounded-full bg-[radial-gradient(closest-side,rgba(34,211,238,0.4),transparent)] blur-xl"></span>
+        <Image src={portalIcon} alt="" width={160} height={160} class="relative h-20 w-20 rounded-2xl border border-white/10 bg-white/5 p-2" />
+      </div>
+      <p class="eyebrow mt-6">Ivo Portal</p>
+      <h1 class="text-gradient mx-auto mt-4 max-w-3xl text-4xl font-semibold leading-[1.05] tracking-tight sm:text-6xl md:text-7xl">
+        Calls and chats, straight to your friends.
+      </h1>
+      <p class="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-zinc-300 sm:text-lg">
+        A small app for voice and video calls, screen sharing and messages. There is no Ivo server in the middle, and no account to make.
+      </p>
+      <div class="mt-9 flex flex-wrap items-center justify-center gap-3">
+        <a href={PRODUCT_META.releasesUrl} rel="noopener noreferrer" class="btn-light">Download Ivo Portal</a>
+        <a href={withBase('/')} class="btn-ghost">It is also built into Ivo</a>
+      </div>
+      <p class="mt-5 text-xs text-zinc-400">{PRODUCT_META.minOs} · {PRODUCT_META.architecture}</p>
+    </div>
+    <div class="mx-auto mt-16 max-w-3xl">
+      <PortalDemo client:visible iconSrc={portalSmall} />
+    </div>
+  </section>
+
+  <!-- ============ HOW IT CONNECTS ============ -->
+  <section class="border-t border-white/8 px-6 py-24">
+    <div class="mx-auto max-w-6xl">
+      <div data-reveal class="max-w-2xl">
+        <p class="eyebrow">Getting connected</p>
+        <h2 class="mt-3 text-3xl font-semibold leading-[1.1] tracking-tight text-white sm:text-5xl">Connect once. Call any time.</h2>
+      </div>
+      <div class="mt-12 grid gap-4 md:grid-cols-3">
+        {steps.map(([n, title, text], i) => (
+          <article data-reveal style={`--d:${i * 0.1}s`} class="glass-panel rounded-2xl p-7">
+            <span class="grid h-8 w-8 place-items-center rounded-full bg-[#6d4aff] text-sm font-semibold text-white">{n}</span>
+            <h3 class="mt-5 text-lg font-semibold text-white">{title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-zinc-400">{text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURES ============ -->
+  <section class="border-t border-white/8 px-6 py-24">
+    <div class="mx-auto max-w-6xl">
+      <div data-reveal class="max-w-2xl">
+        <p class="eyebrow">What you get</p>
+        <h2 class="mt-3 text-3xl font-semibold leading-[1.1] tracking-tight text-white sm:text-5xl">Everything for talking with friends.</h2>
+      </div>
+      <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {features.map(([title, text], i) => (
+          <article data-reveal style={`--d:${(i % 4) * 0.08}s`} class="glass-panel card-hover rounded-2xl p-6">
+            <h3 class="text-base font-semibold text-white">{title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-zinc-400">{text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NO SERVER ============ -->
+  <section class="border-t border-white/8 px-6 py-24">
+    <div class="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2 lg:gap-20">
+      <div data-reveal>
+        <p class="eyebrow">No server in the middle</p>
+        <h2 class="mt-3 text-3xl font-semibold leading-[1.1] tracking-tight text-white sm:text-5xl">Private because there is nothing to hold.</h2>
+        <div class="mt-8 space-y-6">
+          {network.map(([title, text]) => (
+            <div>
+              <h3 class="text-base font-semibold text-white">{title}</h3>
+              <p class="mt-1.5 text-sm leading-relaxed text-zinc-400">{text}</p>
+            </div>
+          ))}
+        </div>
+        <a href={withBase('/privacy')} class="btn-ghost mt-8">The full privacy page</a>
+      </div>
+      <div data-reveal style="--d:.12s"><DataFlow client:visible /></div>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="relative isolate overflow-hidden border-t border-white/8 px-6 py-28 text-center">
+    <div aria-hidden="true" class="stripes absolute inset-x-0 bottom-0 -z-10 h-full opacity-50"></div>
+    <h2 class="text-gradient mx-auto max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">Say hello to a friend.</h2>
+    <p class="mx-auto mt-5 max-w-xl text-zinc-300">Ivo Portal is a separate, small download. It works with Ivo too, so a friend can use either.</p>
+    <div class="mt-9 flex flex-wrap items-center justify-center gap-3">
+      <a href={PRODUCT_META.releasesUrl} rel="noopener noreferrer" class="btn-light">Download Ivo Portal</a>
+      <a href={withBase('/download')} class="btn-ghost">Get Ivo instead</a>
+    </div>
+  </section>
+</BaseLayout>

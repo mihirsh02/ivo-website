@@ -1,3 +1,6 @@
+// Single source of truth for product facts. Keep every claim on the site here (or in src/content),
+// and keep it true to the app: these values come from the Ivo source (Ivo.csproj, installer/, README).
+
 export interface FeatureItem {
   id: string;
   title: string;
@@ -6,106 +9,139 @@ export interface FeatureItem {
   badge?: string;
 }
 
+const REPO = 'https://github.com/mihirsh02/ivo';
+
 export const PRODUCT_META = {
   name: 'Ivo',
-  tagline: 'The local-first AI workspace & developer studio for Windows.',
-  version: '1.4.2',
-  releaseDate: '2026-11-18',
-  minOs: 'Windows 10 (19041+) / Windows 11',
-  architecture: 'x64 & ARM64',
-  license: 'Proprietary · Free Personal Tier',
-  downloadUrl: 'https://github.com/ivo-app/ivo-releases/releases/latest',
-  checksumUrl: 'https://github.com/ivo-app/ivo-releases/releases/latest/download/SHA256SUMS.txt',
+  tagline: 'Your AI desk for Windows.',
+  summary:
+    'Chat with any AI model, let an agent work in your code, and keep your day organised. One app, one shortcut, your own keys.',
+  version: '1.0.0',
+  minOs: 'Windows 10 (1809 or later) or Windows 11',
+  architecture: '64-bit (x64)',
+  repoUrl: REPO,
+  // The Releases page always exists; /releases/latest only works once a release is published.
+  releasesUrl: `${REPO}/releases`,
+  downloadUrl: `${REPO}/releases/latest`,
 };
+
+export const SHORTCUTS = [
+  { keys: ['Ctrl', 'Shift', 'Space'], title: 'Show or hide Ivo', text: 'From anywhere, even when Ivo is in the tray.' },
+  { keys: ['Ctrl', 'Alt', 'Space'], title: 'Floating companion', text: 'A small chat that floats over whatever you are doing.' },
+  { keys: ['Ctrl', 'Alt', 'N'], title: 'Quick capture', text: 'One line becomes a to-do, or a reminder when it says when.' },
+  { keys: ['Ctrl', 'Alt', 'S'], title: 'Text from screen', text: 'Drag over any text and Windows’ offline OCR reads it into chat.' },
+] as const;
+
+export const PROVIDERS = [
+  'OpenAI', 'Anthropic', 'Gemini', 'Groq', 'Mistral', 'DeepSeek', 'xAI', 'Together AI', 'Fireworks',
+  'Perplexity', 'Cerebras', 'OpenRouter', 'Vercel AI Gateway', 'Ollama', 'LM Studio', 'Claude CLI',
+  'Copilot CLI', 'Gemini CLI', 'Codex', 'Aider', 'Goose', 'Cursor Agent',
+] as const;
 
 export const FEATURES: FeatureItem[] = [
   {
     id: 'chat-and-code',
-    title: 'Unified Chat & Code Modes',
+    title: 'Chat and Code, side by side',
     description:
-      'Switch seamlessly between AI chat and a full Code workspace with Files, Git, integrated terminal, and side-by-side agent assistance.',
+      'Switch between AI chat and a light IDE with a file explorer, tabbed editor, terminals and a VS Code-style Git panel, with a chat docked beside your files.',
     category: 'workspace',
-    badge: 'Dual Mode',
+    badge: 'Chat | Code',
   },
   {
-    id: 'blub-offline',
-    title: 'Blub — Offline Built-in Assistant',
+    id: 'agents',
+    title: 'Agents that ask first',
     description:
-      'Blub lives right inside Ivo and works even offline. Ask how anything in Ivo works, take a guided tour, or trigger local actions.',
+      'Open a folder and the model becomes an agent. Plan, Normal and Autopilot modes, a diff for every change, and undo. File tools can never leave the workspace.',
     category: 'workspace',
-    badge: 'Works Offline',
-  },
-  {
-    id: 'portal-p2p',
-    title: 'Portal Private Messaging',
-    description:
-      'Connect directly with contacts via Portal for private chats and groups without routing your conversations through third-party clouds.',
-    category: 'privacy',
-  },
-  {
-    id: 'permissions-applock',
-    title: 'Permissions, Activity Log & App Lock',
-    description:
-      'Inspect exactly what leaves your PC with a transparent activity log, daily spending budgets, and PIN/password auto-lock.',
-    category: 'privacy',
-    badge: 'Local-First',
   },
   {
     id: 'model-routing',
-    title: 'BYOK, Gateways & Smart Routing',
+    title: 'Every model, your keys',
     description:
-      'Bring your own keys (OpenAI, Anthropic, Gemini, local models) or gateways (OpenRouter, Vercel, Requesty) with auto-fallbacks and key pools.',
+      'OpenAI, Anthropic, Gemini, Groq, Mistral and more, gateways like OpenRouter, models on your PC with Ollama or LM Studio, and the AI command-line tools you already use. Auto falls back when a model fails.',
     category: 'models',
+    badge: 'Bring your own keys',
   },
   {
-    id: 'mcp-cli-extend',
-    title: 'MCP Tools, Skills & CLI Agents',
+    id: 'blub',
+    title: 'Blub, your companion',
     description:
-      'Extend Ivo with MCP servers (GitHub, databases, browsers), reusable Skills, custom Prompts, and CLI tools like Claude Code or Copilot CLI.',
-    category: 'ecosystem',
-  },
-  {
-    id: 'daily-tasks-briefing',
-    title: "Daily Tasks & Morning Briefing",
-    description:
-      'Schedule recurring AI prompts for quotes, alerts, or dev updates and roll them into a 12pm morning briefing.',
+      'A mascot with a chat of her own that needs no model. She does things for you: reminders, to-dos, Spotify, calls and any setting. An optional small local model writes her replies.',
     category: 'workspace',
   },
   {
-    id: 'focus-timer',
-    title: 'Built-in Focus Timer',
+    id: 'planner',
+    title: 'Planner, inbox and briefing',
     description:
-      'Stay in flow with 15m–60m focus sessions and a weekly minutes-focused tracker right inside Ivo.',
+      'Reminders, repeating daily tasks that report back, dev tasks for your coding agent, to-dos with one-line quick add, and a morning briefing with weather, your day and the news.',
     category: 'workspace',
   },
   {
-    id: 'webhooks-calendar',
-    title: 'Webhooks & Calendar',
+    id: 'portal',
+    title: 'Portal calls and chats',
     description:
-      'Send reminders and briefings to Slack or Discord via webhooks, and manage events, dev tasks, and regional calendars.',
+      'Chat, voice and video calls and screen sharing with other Ivo or Portal users. Calls go straight between the two PCs, with no Ivo server in the middle.',
+    category: 'privacy',
+  },
+  {
+    id: 'lock-and-masking',
+    title: 'App lock and secret masking',
+    description:
+      'A PIN or password lock with AES-256 encryption at rest, and recognised secrets masked before a request goes to a cloud model.',
+    category: 'privacy',
+    badge: 'Local-first',
+  },
+  {
+    id: 'extend',
+    title: 'MCP, skills and plugins',
+    description:
+      'MCP servers with the same JSON as Claude Desktop, SKILL.md skills, sub-agents, and plugins that add tools from any script. Ivo can also serve your models to other apps.',
     category: 'ecosystem',
+  },
+  {
+    id: 'voice',
+    title: 'Voice, offline',
+    description:
+      'Natural read-aloud voices in six languages and on-device dictation. Nothing is sent anywhere.',
+    category: 'workspace',
+    badge: 'On-device',
   },
 ];
 
 export const ECOSYSTEM_INTEGRATIONS = [
   {
-    name: 'Model Providers & Gateways',
-    description: 'OpenAI, Anthropic, Gemini, local models, OpenRouter, Vercel, and Requesty with automatic fallback routing.',
+    name: 'Model providers and gateways',
+    description:
+      'OpenAI, Anthropic, Gemini, Groq, Mistral, DeepSeek, xAI, Together AI, Fireworks, Perplexity, Cerebras, plus OpenRouter, Vercel AI Gateway and any OpenAI-compatible server. Auto routing falls back when a model fails.',
     status: 'Available',
   },
   {
-    name: 'Tools (MCP)',
-    description: 'Connect Model Context Protocol servers for GitHub, databases, browsers, and local tooling.',
+    name: 'Models on your PC',
+    description: 'Ollama and LM Studio are found automatically, and a small local model can write Blub’s replies.',
     status: 'Available',
   },
   {
-    name: 'CLI Tools & PC Scan',
-    description: 'Auto-discover installed AI CLI tools like Claude Code and Copilot CLI right on your PC.',
+    name: 'AI command-line tools',
+    description:
+      'Claude CLI, Copilot CLI, Gemini CLI, Docker’s Gordon, Codex, Qwen Code, Cursor Agent, opencode, Aider, Goose, Amp, Crush and llm, on Windows or in WSL. Each keeps its own sign-in.',
     status: 'Available',
   },
   {
-    name: 'Connections & Prompts',
-    description: 'Integrate GitHub, GitLab, and Notion alongside reusable Skills and saved `/` prompts.',
+    name: 'MCP servers, skills and agents',
+    description:
+      'Add MCP servers with the same mcpServers JSON as Claude Desktop, load SKILL.md skills, and hand work to specialist sub-agents.',
+    status: 'Available',
+  },
+  {
+    name: 'Connections',
+    description:
+      'GitHub, GitLab, Notion, Slack, Figma, Spotify, YouTube, Reddit and Google Tasks, using a personal token you paste in. Anything that changes something asks first.',
+    status: 'Available',
+  },
+  {
+    name: 'Plugins and the local gateway',
+    description:
+      'Plugins add tools from any script that reads standard input. Ivo can also act as an OpenAI-compatible server on your PC so other apps can use your models.',
     status: 'Available',
   },
 ];

@@ -8,13 +8,17 @@
   --color-border-strong: rgba(255, 255, 255, 0.16);
   --color-text-primary: #f4f4f6;
   --color-text-secondary: #a1a1b5;
-  --color-text-muted: #6c6c80;
-  --color-accent-primary: #6d5dfc;
+  --color-text-muted: #8b8ba3;
+  /* Ivo's own palette, taken from the app's theme file */
+  --color-accent-primary: #7c5cff;
   --color-accent-secondary: #22d3ee;
-  --color-accent-glow: rgba(109, 93, 252, 0.22);
+  --color-accent-soft: #a78bfa;
+  --color-accent-glow: rgba(124, 92, 255, 0.28);
 
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* Segoe UI Variable is on every Windows 11 PC (Ivo's audience), so no web font is needed.
+     For Inter on every device: pnpm add @fontsource-variable/inter, then import it in BaseLayout. */
+  --font-sans: "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", "Cascadia Mono", Consolas, ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 @layer base {
@@ -31,13 +35,18 @@
     min-height: 100vh;
     overflow-x: hidden;
     background-image:
-      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(124, 92, 255, 0.22), transparent),
-      radial-gradient(ellipse 60% 40% at 80% 0%, rgba(34, 211, 238, 0.14), transparent);
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(124, 92, 255, 0.24), transparent),
+      radial-gradient(ellipse 60% 40% at 85% 0%, rgba(34, 211, 238, 0.12), transparent);
+    background-repeat: no-repeat;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-accent-primary);
-    outline-offset: 2px;
+    outline: 2px solid var(--color-accent-soft);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: rgba(124, 92, 255, 0.45);
   }
 }
 
@@ -56,23 +65,396 @@
   }
 }
 
-.glass-panel {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.015) 100%);
-  border: 1px solid var(--color-border-subtle);
-  backdrop-filter: blur(16px);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+@layer components {
+  /* ---------- surfaces ---------- */
+  .glass-panel {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.015) 100%);
+    border: 1px solid var(--color-border-subtle);
+    backdrop-filter: blur(16px);
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .card-hover {
+    transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+  }
+  .card-hover:hover {
+    border-color: rgba(167, 139, 250, 0.4);
+    transform: translateY(-2px);
+  }
+
+  .bg-grid-subtle {
+    background-size: 48px 48px;
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  }
+
+  /* ---------- type ---------- */
+  .text-gradient {
+    background: linear-gradient(180deg, #ffffff 0%, #e4defe 55%, #a99bff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent-secondary);
+  }
+
+  /* ---------- buttons ---------- */
+  .btn-light,
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 0.75rem;
+    padding: 0.7rem 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .btn-light {
+    background: #f4f4f6;
+    color: #0b0b12;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2), 0 10px 40px -10px rgba(167, 139, 250, 0.55);
+  }
+  .btn-light:hover {
+    background: #ffffff;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.3), 0 14px 50px -8px rgba(167, 139, 250, 0.75);
+  }
+  .btn-ghost {
+    color: #e4e4ee;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.04);
+  }
+  .btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.09);
+    border-color: rgba(255, 255, 255, 0.24);
+  }
+
+  /* ---------- keycaps ---------- */
+  .keycap {
+    display: inline-flex;
+    min-width: 2.1rem;
+    height: 2.1rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.65rem;
+    border-radius: 0.55rem;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-bottom-width: 3px;
+    background: linear-gradient(180deg, #1c1f2c, #12141d);
+    color: #e4e4ee;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  /* ---------- the product window ---------- */
+  .window {
+    overflow: hidden;
+    border-radius: 1.1rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: #0b0d14;
+    box-shadow:
+      0 0 0 1px rgba(0, 0, 0, 0.6),
+      0 50px 140px -30px rgba(124, 92, 255, 0.5),
+      0 25px 70px rgba(0, 0, 0, 0.65);
+  }
+  @media (min-width: 768px) {
+    .tilt-in {
+      transform: perspective(2000px) rotateX(4deg);
+      transform-origin: 50% 100%;
+    }
+  }
+
+  /* ---------- brand motif: diagonal light stripes (Ivo's violet and cyan) ---------- */
+  .stripes {
+    pointer-events: none;
+    background:
+      repeating-linear-gradient(
+        115deg,
+        transparent 0 46px,
+        rgba(124, 92, 255, 0.34) 46px 88px,
+        transparent 88px 120px,
+        rgba(34, 211, 238, 0.2) 120px 138px,
+        transparent 138px 190px
+      );
+    -webkit-mask-image: radial-gradient(ellipse 70% 80% at 50% 100%, #000 0%, transparent 70%);
+    mask-image: radial-gradient(ellipse 70% 80% at 50% 100%, #000 0%, transparent 70%);
+    filter: blur(2px);
+  }
+
+  /* ---------- logo strip ---------- */
+  .marquee {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    gap: 0.75rem;
+    animation: marquee 60s linear infinite;
+  }
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+      animation: none;
+      width: auto;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .marquee-track [aria-hidden="true"] {
+      display: none;
+    }
+  }
+
+  .float-slow {
+    animation: float-slow 7s ease-in-out infinite;
+  }
+
+  .glow-ring {
+    background: radial-gradient(closest-side, rgba(124, 92, 255, 0.45), rgba(34, 211, 238, 0.12) 60%, transparent 75%);
+  }
+
+  /* ---------- article text (docs and changelog); no typography plugin needed ---------- */
+  .doc {
+    color: #d4d4e0;
+    font-size: 0.975rem;
+    line-height: 1.75;
+  }
+  .doc > * + * {
+    margin-top: 1.1rem;
+  }
+  .doc h1,
+  .doc h2,
+  .doc h3 {
+    color: #fff;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+  }
+  .doc h1 {
+    font-size: 2rem;
+  }
+  .doc h2 {
+    margin-top: 2.2rem;
+    font-size: 1.4rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .doc h3 {
+    margin-top: 1.8rem;
+    font-size: 1.1rem;
+  }
+  .doc a {
+    color: var(--color-accent-soft);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .doc strong {
+    color: #fff;
+  }
+  .doc ul,
+  .doc ol {
+    padding-left: 1.4rem;
+  }
+  .doc ul {
+    list-style: disc;
+  }
+  .doc ol {
+    list-style: decimal;
+  }
+  .doc li + li {
+    margin-top: 0.4rem;
+  }
+  .doc li::marker {
+    color: var(--color-accent-soft);
+  }
+  .doc code {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    padding: 0.12em 0.4em;
+    border-radius: 0.35rem;
+    background: rgba(255, 255, 255, 0.08);
+    color: #f1f1f8;
+  }
+  .doc pre {
+    overflow-x: auto;
+    padding: 1rem 1.1rem;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: #0b0d14;
+  }
+  .doc pre code {
+    padding: 0;
+    background: none;
+  }
+  .doc table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+  .doc th,
+  .doc td {
+    padding: 0.6rem 0.9rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .doc th {
+    color: #fff;
+    font-weight: 600;
+  }
+
+  /* Pagefind's search box, in Ivo's dark look */
+  #search {
+    --pagefind-ui-scale: 0.95;
+    --pagefind-ui-primary: #a78bfa;
+    --pagefind-ui-text: #f4f4f6;
+    --pagefind-ui-background: #0d1017;
+    --pagefind-ui-border: rgba(255, 255, 255, 0.16);
+    --pagefind-ui-tag: rgba(255, 255, 255, 0.08);
+    --pagefind-ui-border-width: 1px;
+    --pagefind-ui-border-radius: 12px;
+  }
 }
 
-.bg-grid-subtle {
-  background-size: 48px 48px;
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
 }
 
-.text-gradient {
-  background: linear-gradient(135deg, #ffffff 0%, #c8d4f0 55%, #38bdf8 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(2deg);
+  }
+}
+
+/* ===================== motion and demo helpers ===================== */
+
+@layer components {
+  .caret {
+    display: inline-block;
+    width: 1.5px;
+    height: 1.05em;
+    margin-left: 2px;
+    vertical-align: -0.15em;
+    background: #a78bfa;
+    animation: blink 1s steps(2, start) infinite;
+  }
+
+  /* equaliser bars */
+  .eq {
+    display: inline-flex;
+    height: 1rem;
+    align-items: flex-end;
+    gap: 2px;
+  }
+  .eq > span {
+    width: 3px;
+    height: 100%;
+    border-radius: 1px;
+    background: #1ed760;
+    transform-origin: bottom;
+    animation: eq 1s ease-in-out infinite;
+  }
+  .eq > span:nth-child(2) { animation-delay: -0.3s; animation-duration: 0.8s; }
+  .eq > span:nth-child(3) { animation-delay: -0.6s; animation-duration: 1.2s; }
+  .eq > span:nth-child(4) { animation-delay: -0.15s; animation-duration: 0.9s; }
+
+  .ring-pulse::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: 9999px;
+    border: 2px solid rgba(167, 139, 250, 0.7);
+    animation: ring 1.6s ease-out infinite;
+  }
+
+  .spin {
+    animation: spin 0.9s linear infinite;
+  }
+
+  /* scroll reveal (the script in BaseLayout adds .js and .is-in) */
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--d, 0s);
+  }
+  .js [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  .hero-grid {
+    background-size: 56px 56px;
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    -webkit-mask-image: radial-gradient(ellipse 60% 70% at 50% 0%, #000, transparent 75%);
+    mask-image: radial-gradient(ellipse 60% 70% at 50% 0%, #000, transparent 75%);
+  }
+
+  /* data-flow line for the Portal and privacy diagrams */
+  .flow-line {
+    stroke-dasharray: 5 7;
+    animation: dash 1.4s linear infinite;
+  }
+
+  /* tiny desktop-widget loops (no JavaScript) */
+  .w-ring {
+    stroke-dasharray: 163.4;
+    animation: w-ring 10s linear infinite;
+  }
+  .w-bar {
+    animation: w-bar 9s linear infinite;
+  }
+  .w-tick {
+    transform: scale(0);
+    animation: w-tick 7s ease-out infinite;
+  }
+  .w-toast {
+    animation: w-toast 7s ease-in-out infinite;
+  }
+}
+
+@keyframes blink { to { visibility: hidden; } }
+@keyframes eq { 0%, 100% { transform: scaleY(0.25); } 50% { transform: scaleY(1); } }
+@keyframes ring { from { transform: scale(0.85); opacity: 0.9; } to { transform: scale(1.5); opacity: 0; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes dash { to { stroke-dashoffset: -24; } }
+@keyframes w-ring { from { stroke-dashoffset: 163.4; } to { stroke-dashoffset: 0; } }
+@keyframes w-bar { from { width: 4%; } to { width: 96%; } }
+@keyframes w-tick { 0%, 8% { transform: scale(0); } 16%, 88% { transform: scale(1); } 100% { transform: scale(0); } }
+@keyframes w-toast {
+  0%, 12% { opacity: 0; transform: translateY(14px); }
+  22%, 70% { opacity: 1; transform: translateY(0); }
+  82%, 100% { opacity: 0; transform: translateY(-8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w-tick { animation: none; transform: scale(1); }
+  .w-toast { animation: none; opacity: 1; transform: none; }
+  .w-ring { animation: none; stroke-dashoffset: 60; }
+  .w-bar { animation: none; width: 40%; }
+  .flow-line { animation: none; }
+  .js [data-reveal] { opacity: 1; transform: none; transition: none; }
 }

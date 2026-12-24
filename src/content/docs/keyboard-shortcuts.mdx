@@ -1,28 +1,50 @@
 ---
-title: Keyboard Shortcuts & Prompt Syntax
-description: Master Ivo's keyboard shortcuts, slash prompts, and natural-language To-do syntax.
+title: Keyboard Shortcuts and Prompt Syntax
+description: Ivo's global shortcuts, workspace shortcuts and the one-line to-do syntax.
 order: 2
 ---
 
-# Keyboard Shortcuts & Prompt Syntax
+# Keyboard Shortcuts and Prompt Syntax
 
-## Workspace Shortcuts
+## Global shortcuts
+
+These work from anywhere in Windows.
 
 | Action | Shortcut |
 |---|---|
-| Quick File Open (Code Mode) | `Ctrl + P` |
-| Saved Prompts Menu | `/` (in composer) |
-| Open Settings | `Ctrl + ,` |
-| Dismiss Modal / Dialog | `Esc` |
+| Show or hide Ivo | `Ctrl + Shift + Space` |
+| Floating companion chat | `Ctrl + Alt + Space` |
+| Quick capture a to-do or reminder | `Ctrl + Alt + N` |
+| Text from screen (OCR into chat) | `Ctrl + Alt + S` |
 
-## Natural-Language To-do Syntax
+## In the app
 
-Ivo parses priorities, tags, and lists inline when you add a to-do:
+| Action | Shortcut |
+|---|---|
+| Quick actions above the message box | `Ctrl + 1` to `Ctrl + 6` |
+| Hand a task to an agent | `Ctrl + Shift + Enter` |
+| Open the agent map | `Ctrl + Shift + A` |
+| Saved prompts menu | `/` in the message box |
+| Compare up to three models | `/compare` in the message box |
+
+## In Code mode
+
+| Action | Shortcut |
+|---|---|
+| Go to file | `Ctrl + P` |
+| Find and replace | `Ctrl + H` |
+| Save | `Ctrl + S` |
+| Markdown preview | `Ctrl + Shift + V` |
+
+## One-line to-do syntax
+
+Ivo reads priority, tags and lists straight from the line you type:
 
 ```text
-Call mom tomorrow 6pm !high #family ~Home
+Call mom tomorrow 6pm !high #family ~Home every week
 ```
 
-- **`!high` / `!medium` / `!low`**: Sets task priority.
-- **`#tag`**: Assigns a category tag (e.g. `#family`, `#dev`).
-- **`~List`**: Places the task into a specific list (e.g. `~Home`, `~Work`).
+- **`!high`, `!med`, `!low`**: sets the priority.
+- **`#tag`**: adds a tag, such as `#family` or `#dev`.
+- **`~List`**: puts the task in a list, such as `~Home` or `~Work`.
+- **A time and a repeat**: "tomorrow 6pm" and "every week" are understood.

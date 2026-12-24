@@ -8,7 +8,7 @@ export default defineConfig({
   workers: process.env.CI ? 1 : undefined,
   reporter: 'html',
   use: {
-    baseURL: 'http://localhost:4321/ivo/',
+    baseURL: 'http://localhost:4321/ivo-website/',
     trace: 'on-first-retry',
   },
   projects: [
@@ -23,7 +23,7 @@ export default defineConfig({
   ],
   webServer: {
     command: 'pnpm preview --port 4321',
-    url: 'http://localhost:4321/ivo/',
+    url: 'http://localhost:4321/ivo-website/',
     reuseExistingServer: !process.env.CI,
   },
 });

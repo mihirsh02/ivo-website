@@ -6,13 +6,8 @@ import tailwindcss from '@tailwindcss/vite';
 
 // Configure site and base for GitHub Pages or custom domain.
 // Override via SITE_URL and BASE_PATH environment variables in CI if needed.
-// Netlify serves the site from the domain root, so default to '/' there
-// (NETLIFY, URL and DEPLOY_PRIME_URL are set automatically in Netlify builds).
-const isNetlify = process.env.NETLIFY === 'true';
-const netlifyUrl =
-  process.env.CONTEXT === 'production' ? process.env.URL : process.env.DEPLOY_PRIME_URL || process.env.URL;
-const site = process.env.SITE_URL || (isNetlify && netlifyUrl) || 'https://mihirsh02.github.io';
-const base = process.env.BASE_PATH || (isNetlify ? '/' : '/ivo');
+const site = process.env.SITE_URL || 'https://mihirsh02.github.io';
+const base = process.env.BASE_PATH || '/ivo-website';
 
 export default defineConfig({
   site,

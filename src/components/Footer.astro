@@ -2,30 +2,62 @@
 import { PRODUCT_META } from '../data/product';
 import { withBase } from '../utils/url';
 import IvoLogo from './IvoLogo.astro';
+
+const columns = [
+  {
+    label: 'Product',
+    links: [
+      { text: 'Ivo', href: withBase('/') },
+      { text: 'Ivo Portal', href: withBase('/portal') },
+      { text: 'Features', href: withBase('/features') },
+      { text: 'Ecosystem', href: withBase('/ecosystem') },
+      { text: 'Download', href: withBase('/download') },
+      { text: 'Changelog', href: withBase('/changelog') },
+    ],
+  },
+  {
+    label: 'Learn',
+    links: [
+      { text: 'Documentation', href: withBase('/docs') },
+      { text: 'Getting started', href: withBase('/docs/getting-started') },
+      { text: 'Keyboard shortcuts', href: withBase('/docs/keyboard-shortcuts') },
+      { text: 'Privacy', href: withBase('/privacy') },
+    ],
+  },
+  {
+    label: 'Project',
+    links: [
+      { text: 'GitHub', href: PRODUCT_META.repoUrl },
+      { text: 'Releases', href: PRODUCT_META.releasesUrl },
+    ],
+  },
+];
 ---
 
-<footer class="border-t border-white/8 bg-[#07070a] py-12">
-  <div class="mx-auto flex max-w-6xl flex-col justify-between gap-8 px-6 md:flex-row md:items-center">
+<footer class="relative mt-10 border-t border-white/8 bg-[#07070c]">
+  <div class="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-[1.4fr_repeat(3,1fr)]">
     <div>
       <div class="flex items-center gap-2 text-base font-semibold text-white">
         <IvoLogo size={24} />
         <span>{PRODUCT_META.name}</span>
       </div>
-      <p class="mt-2 max-w-sm text-sm text-zinc-400">
-        {PRODUCT_META.tagline}
-      </p>
+      <p class="mt-3 max-w-xs text-sm text-zinc-400">{PRODUCT_META.tagline} Windows 10 and 11, 64-bit.</p>
     </div>
 
-    <div class="flex flex-wrap gap-6 text-sm text-zinc-400">
-      <a href={withBase('/features')} class="hover:text-white">Features</a>
-      <a href={withBase('/ecosystem')} class="hover:text-white">Ecosystem</a>
-      <a href={withBase('/privacy')} class="hover:text-white">Privacy</a>
-      <a href={withBase('/docs')} class="hover:text-white">Docs</a>
-      <a href={withBase('/changelog')} class="hover:text-white">Changelog</a>
-      <a href={withBase('/download')} class="hover:text-white">Download</a>
-    </div>
+    {columns.map((col) => (
+      <nav aria-label={col.label}>
+        <p class="eyebrow">{col.label}</p>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          {col.links.map((l) => (
+            <li>
+              <a href={l.href} class="text-zinc-400 transition-colors hover:text-white">{l.text}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    ))}
   </div>
-  <div class="mx-auto mt-8 max-w-6xl border-t border-white/5 px-6 pt-6 text-xs text-zinc-400">
-    &copy; {new Date().getFullYear()} Ivo. Static-first web experience. Zero third-party analytics.
+  <div class="mx-auto max-w-6xl border-t border-white/5 px-6 py-6 text-xs text-zinc-400">
+    &copy; {new Date().getFullYear()} Mihir Sharma. No trackers, no third-party analytics on this site.
   </div>
 </footer>

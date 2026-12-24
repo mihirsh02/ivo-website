@@ -14,7 +14,7 @@ const changelog = defineCollection({
   loader: glob({ pattern: '**/*.mdx', base: './src/content/changelog' }),
   schema: z.object({
     version: z.string(),
-    date: z.string(),
+    date: z.string().optional(),
     summary: z.string(),
   }),
 });

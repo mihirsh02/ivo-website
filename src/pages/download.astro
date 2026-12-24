@@ -1,55 +1,69 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { PRODUCT_META } from '../data/product';
+
+const installers = [
+  ['Ivo installer', 'IvoInstall', 'Ivo’s own installer, with choices for the folder, a desktop shortcut and starting with Windows.'],
+  ['Classic setup', 'IvoSetup (.exe)', 'A familiar dark setup wizard.'],
+  ['MSI package', 'IvoSetup (.msi)', 'For IT teams deploying with Intune or Group Policy. Silent install supported.'],
+];
 ---
 
 <BaseLayout
   title="Download Ivo for Windows"
-  description={`Download Ivo v${PRODUCT_META.version} for ${PRODUCT_META.minOs}.`}
+  description={`Download Ivo ${PRODUCT_META.version} for ${PRODUCT_META.minOs}.`}
 >
-  <section class="mx-auto max-w-4xl px-6 py-20">
+  <section class="relative isolate mx-auto max-w-4xl px-6 py-20">
+    <div aria-hidden="true" class="stripes absolute inset-x-0 top-0 -z-10 h-72 opacity-50"></div>
     <div class="glass-panel rounded-3xl p-8 sm:p-12">
       <span class="inline-block rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-zinc-300">
-        Latest Release · v{PRODUCT_META.version}
+        Version {PRODUCT_META.version}
       </span>
-      <h1 class="text-gradient mt-4 text-4xl font-bold tracking-tight sm:text-5xl">
-        Download Ivo for Windows
-      </h1>
-      <p class="mt-4 max-w-xl text-zinc-400">
-        {PRODUCT_META.tagline}
-      </p>
+      <h1 class="text-gradient mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">Download Ivo for Windows</h1>
+      <p class="mt-4 max-w-xl text-zinc-300">{PRODUCT_META.summary}</p>
 
-      <div class="mt-8 flex flex-wrap gap-4">
-        <a
-          href={PRODUCT_META.downloadUrl}
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 rounded-xl bg-[#ff6363] px-6 py-3.5 text-sm font-semibold text-[#07070a] shadow-lg shadow-[#ff6363]/25 transition-colors hover:bg-[#ff4d4d]"
-        >
-          Download Installer (x64 / ARM64)
-        </a>
-        <a
-          href={PRODUCT_META.checksumUrl}
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 rounded-xl border border-white/12 bg-white/5 px-5 py-3.5 text-sm font-medium text-zinc-200 transition-colors hover:bg-white/10"
-        >
-          Verify SHA-256 Checksums
-        </a>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href={PRODUCT_META.downloadUrl} rel="noopener noreferrer" class="btn-light">Get the latest release</a>
+        <a href={PRODUCT_META.releasesUrl} rel="noopener noreferrer" class="btn-ghost">All releases on GitHub</a>
       </div>
 
       <dl class="mt-10 grid gap-4 border-t border-white/10 pt-8 text-sm sm:grid-cols-3">
         <div>
-          <dt class="text-zinc-500">Supported OS</dt>
-          <dd class="mt-1 font-medium text-zinc-200">{PRODUCT_META.minOs}</dd>
+          <dt class="text-zinc-400">Supported OS</dt>
+          <dd class="mt-1 font-medium text-zinc-100">{PRODUCT_META.minOs}</dd>
         </div>
         <div>
-          <dt class="text-zinc-500">Architecture</dt>
-          <dd class="mt-1 font-medium text-zinc-200">{PRODUCT_META.architecture}</dd>
+          <dt class="text-zinc-400">Architecture</dt>
+          <dd class="mt-1 font-medium text-zinc-100">{PRODUCT_META.architecture}</dd>
         </div>
         <div>
-          <dt class="text-zinc-500">Release Date</dt>
-          <dd class="mt-1 font-medium text-zinc-200">{PRODUCT_META.releaseDate}</dd>
+          <dt class="text-zinc-400">Also needs</dt>
+          <dd class="mt-1 font-medium text-zinc-100">Microsoft Edge WebView2 (already on current Windows)</dd>
         </div>
       </dl>
     </div>
+
+    <h2 class="mt-14 text-2xl font-semibold text-white">Pick an installer</h2>
+    <p class="mt-2 text-zinc-300">All three install Ivo for every user, need no .NET, and keep your chats and settings when you update.</p>
+    <div class="mt-6 grid gap-4 md:grid-cols-3">
+      {installers.map(([name, file, text]) => (
+        <article class="glass-panel rounded-2xl p-6">
+          <h3 class="text-base font-semibold text-white">{name}</h3>
+          <p class="mt-1 font-mono text-xs text-[#22d3ee]">{file}</p>
+          <p class="mt-3 text-sm leading-relaxed text-zinc-400">{text}</p>
+        </article>
+      ))}
+    </div>
+
+    <div class="mt-10 rounded-2xl border border-amber-300/20 bg-amber-300/5 p-6">
+      <h2 class="text-base font-semibold text-white">If Windows says “Windows protected your PC”</h2>
+      <p class="mt-2 text-sm leading-relaxed text-zinc-300">
+        Ivo’s installers are not yet signed with a publicly trusted certificate, so SmartScreen may show an unknown publisher. Choose <strong>More info</strong>, then <strong>Run anyway</strong>. The source is public on GitHub if you want to check it first.
+      </p>
+    </div>
+
+    <p class="mt-8 text-sm text-zinc-400">
+      Looking for calls only? Ivo Portal is a separate small installer on the same releases page.
+    </p>
   </section>
 </BaseLayout>

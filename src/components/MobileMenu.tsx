@@ -42,7 +42,7 @@ export default function MobileMenu({ links, downloadHref }: MobileMenuProps) {
       {open && (
         <div
           id="mobile-nav-drawer"
-          className="fixed inset-x-0 top-16 z-50 border-b border-white/10 bg-[#07070a]/95 px-6 py-6 backdrop-blur-xl"
+          className="fixed inset-x-4 top-[4.5rem] z-50 rounded-2xl border border-white/10 bg-[#0c0c14]/95 px-4 py-4 shadow-2xl backdrop-blur-xl"
         >
           <nav aria-label="Mobile navigation" className="flex flex-col gap-3">
             {links.map((link) => (
@@ -58,7 +58,7 @@ export default function MobileMenu({ links, downloadHref }: MobileMenuProps) {
             <a
               href={downloadHref}
               onClick={() => setOpen(false)}
-              className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-[#ff6363] px-4 py-2.5 text-sm font-semibold text-[#07070a] transition-colors hover:bg-[#ff4d4d]"
+              className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-[#f4f4f6] px-4 py-2.5 text-sm font-semibold text-[#0b0b12] transition-colors hover:bg-white"
             >
               <Download className="h-4 w-4" />
               Download for Windows

@@ -1,169 +1,296 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import CommandPaletteDemo from '../components/CommandPaletteDemo';
-import BentoShowcase from '../components/BentoShowcase';
+import FeatureRow from '../components/FeatureRow.astro';
+import Widgets from '../components/Widgets.astro';
 import IvoSplashLogo from '../components/IvoSplashLogo';
-import ProductivitySnippets from '../components/ProductivitySnippets';
-import { Image } from 'astro:assets';
+import HeroDemo from '../components/demos/HeroDemo';
+import QuickAddDemo from '../components/demos/QuickAddDemo';
+import RoutingDemo from '../components/demos/RoutingDemo';
+import AgentDemo from '../components/demos/AgentDemo';
+import BlubDemo from '../components/demos/BlubDemo';
+import PortalDemo from '../components/demos/PortalDemo';
+import ExtendDemo from '../components/demos/ExtendDemo';
+import { MaskDemo, LockDemo, DataFlow } from '../components/demos/PrivacyDemos';
+import { Image, getImage } from 'astro:assets';
+import blub from '../assets/blub.png';
 import portalIcon from '../assets/portal.png';
-import { FEATURES, PRODUCT_META } from '../data/product';
+import { PRODUCT_META, PROVIDERS } from '../data/product';
 import { withBase } from '../utils/url';
+
+// Small copies for the demos, so a 32px avatar does not download a 1024px picture
+const blubSmall = (await getImage({ src: blub, width: 96, height: 96, format: 'webp' })).src;
+const portalSmall = (await getImage({ src: portalIcon, width: 64, height: 64, format: 'webp' })).src;
+
+const pillars = [
+  {
+    title: 'Decentralized',
+    text: 'No Ivo servers. Calls go straight between PCs, and your chats live on yours.',
+    icon: 'M6 6a2 2 0 1 0 0 .01M18 6a2 2 0 1 0 0 .01M12 18a2 2 0 1 0 0 .01M7.6 7.4l3.2 8.6M16.4 7.4l-3.2 8.6M8 6h8',
+  },
+  {
+    title: 'Secure',
+    text: 'App lock with AES-256-GCM, encrypted keys, and secrets masked before a cloud model sees them.',
+    icon: 'M12 3 4.5 6v5.5c0 4.6 3.1 7.6 7.5 9 4.4-1.4 7.5-4.4 7.5-9V6L12 3Z',
+  },
+  {
+    title: 'Yours',
+    text: 'Bring your own keys and models. Everything is stored on your PC, and you decide what leaves it.',
+    icon: 'M14.5 9.5a4 4 0 1 0-3.9 4.9L10 17h2v2h2v2h3v-3.2l-3.5-3.5a4 4 0 0 0 .5-3.8Z',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Do I need an Ivo account?',
+    a: 'No. There is no Ivo account and no Ivo server. You add your own API keys, use models running on your PC, or use AI command-line tools that keep their own sign-in.',
+  },
+  {
+    q: 'Does my data leave my PC?',
+    a: 'Your chats, notes and keys are stored on your PC, and encrypted when you turn on the app lock. A message goes to the AI provider you picked for that chat, and nowhere else. Portal and Chats use public relays that only carry sealed messages. The Privacy page lists every network service.',
+  },
+  {
+    q: 'Which models can I use?',
+    a: 'OpenAI, Anthropic, Gemini, Groq, Mistral, DeepSeek, xAI and more, gateways like OpenRouter, Ollama and LM Studio on your PC, and tools such as Claude CLI, Copilot CLI and Gemini CLI.',
+  },
+  {
+    q: 'Is Ivo Portal a separate app?',
+    a: 'Portal is built into Ivo, and it also comes as its own small app for people who only want calls and chats. The two talk to each other.',
+  },
+  {
+    q: 'Why does Windows warn me when I run the installer?',
+    a: 'Ivo’s installers are not yet signed with a publicly trusted certificate, so Windows SmartScreen may say the publisher is unknown. Choose More info, then Run anyway. The full source is on GitHub if you would like to check it first.',
+  },
+  {
+    q: 'Which version of Windows do I need?',
+    a: `${PRODUCT_META.minOs}, ${PRODUCT_META.architecture}. There is no Mac or Linux version.`,
+  },
+];
 ---
 
-<BaseLayout
-  title="Ivo — Local-first AI workspace & developer studio for Windows"
-  description={PRODUCT_META.tagline}
->
-  <!-- Hero Section -->
-  <section class="bg-grid-subtle relative overflow-hidden px-6 pb-24 pt-20 md:pt-28">
-    <div
-      aria-hidden="true"
-      class="pointer-events-none absolute left-1/2 top-0 -z-10 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-gradient-to-b from-[#6d5dfc]/25 via-[#22d3ee]/10 to-transparent blur-3xl"
-    ></div>
+<BaseLayout title="Ivo: your AI desk for Windows" description={`${PRODUCT_META.tagline} ${PRODUCT_META.summary}`}>
+  <!-- ============ HERO ============ -->
+  <section class="relative isolate overflow-hidden px-6 pb-28 pt-16 md:pt-24">
+    <div aria-hidden="true" class="hero-grid absolute inset-0 -z-10"></div>
+    <div aria-hidden="true" class="stripes absolute inset-x-0 bottom-0 -z-10 h-[45%] opacity-40"></div>
+
     <div class="mx-auto max-w-4xl text-center">
       <IvoSplashLogo client:load />
 
-      <div class="mb-6 block">
-        <span class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3.5 py-1 text-xs font-medium text-zinc-300">
-          <span class="h-1.5 w-1.5 rounded-full bg-[#22d3ee]"></span>
-          <span>v{PRODUCT_META.version} for Windows 10 &amp; 11</span>
-        </span>
-      </div>
-
-      <h1 class="text-gradient text-4xl font-bold tracking-tight sm:text-6xl">
-        Your local-first AI
-        <br />
-        workspace &amp; code studio.
+      <h1 class="text-gradient mx-auto mt-10 max-w-3xl text-4xl font-semibold leading-[1.05] tracking-tight sm:text-6xl md:text-7xl">
+        Your AI desk for Windows.
       </h1>
-
-      <p class="mx-auto mt-6 max-w-2xl text-base text-zinc-400 sm:text-lg">
-        {PRODUCT_META.tagline} Switch between Chat and Code modes, talk to Blub offline, connect
-        MCP tools &amp; CLI agents, and control what leaves your PC.
+      <p class="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-zinc-300 sm:text-lg">
+        Every model, an agent for your code, and a companion who gets things done. No Ivo servers, no account, your own keys.
       </p>
 
-      <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
-        <a
-          href={withBase('/download')}
-          class="inline-flex items-center gap-2 rounded-xl bg-[#6d5dfc] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#6d5dfc]/25 transition-all hover:bg-[#5b4be6]"
-        >
+      <div class="mt-9 flex flex-wrap items-center justify-center gap-3">
+        <a href={withBase('/download')} class="btn-light">
+          <svg aria-hidden="true" viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor">
+            <path d="M3 5.5 10.5 4.4v7.1H3V5.5Zm8.5-1.2L21 3v8.5h-9.5V4.3ZM3 12.5h7.5v7.1L3 18.5v-6Zm8.5 0H21V21l-9.5-1.3v-7.2Z" />
+          </svg>
           Download for Windows
         </a>
-        <a
-          href={withBase('/docs')}
-          class="inline-flex items-center gap-2 rounded-xl border border-white/12 bg-white/5 px-6 py-3 text-sm font-semibold text-zinc-200 transition-colors hover:bg-white/10"
-        >
-          Read Documentation
-        </a>
+        <a href="#demo" class="btn-ghost">See it work</a>
       </div>
+      <p class="mt-5 text-xs text-zinc-400">Windows 10 and 11 · 64-bit · No account needed</p>
     </div>
 
-    <!-- Interactive Command Palette Island -->
-    <div class="mt-14">
-      <CommandPaletteDemo client:visible />
-    </div>
-  </section>
-
-  <!-- Interactive Bento Showcase -->
-  <section class="mx-auto max-w-6xl px-6 py-20">
-    <div class="mb-10 max-w-2xl">
-      <h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">
-        Engineered for deep work.
-      </h2>
-      <p class="mt-3 text-zinc-400">
-        Interactive focus sessions, multi-provider model routing, offline assistance, and full
-        transparency over what leaves your machine.
-      </p>
-    </div>
-    <BentoShowcase client:visible />
-  </section>
-
-  <!-- Interactive Productivity Suite Snippets -->
-  <section class="border-t border-white/8 px-6 py-20">
-    <div class="mx-auto max-w-6xl">
-      <div class="mb-10 max-w-2xl">
-        <h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">
-          Built-in productivity suite.
-        </h2>
-        <p class="mt-3 text-zinc-400">
-          To-do with natural-language tags, unified Inbox, auto-saving Notes, Desktop Widgets, and
-          built-in Spotify—try the live snippets below.
-        </p>
-      </div>
-      <ProductivitySnippets client:visible />
+    <div id="demo" class="relative mx-auto mt-16 max-w-3xl scroll-mt-24">
+      <HeroDemo client:visible blubSrc={blubSmall} />
     </div>
   </section>
 
-  <!-- Portal Highlight Section -->
-  <section class="border-t border-white/8 px-6 py-20">
-    <div class="mx-auto max-w-6xl">
-      <div class="glass-panel rounded-3xl p-8 sm:p-12">
-        <div class="flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
-          <div class="flex items-start gap-5 max-w-2xl">
-            <Image
-              src={portalIcon}
-              alt="Portal icon"
-              width={64}
-              height={64}
-              class="h-16 w-16 shrink-0 rounded-2xl border border-white/10 bg-white/5 p-2 shadow-lg shadow-[#22d3ee]/15"
-            />
-            <div>
-              <span class="inline-flex items-center gap-2 rounded-full border border-[#22d3ee]/30 bg-[#22d3ee]/10 px-3 py-1 text-xs font-semibold text-[#22d3ee]">
-                Portal · Private P2P Messaging
-              </span>
-              <h2 class="mt-3 text-2xl font-bold tracking-tight text-white sm:text-3xl">
-                Direct, private chats—built right into Ivo.
-              </h2>
-              <p class="mt-3 text-zinc-400">
-                Built into Ivo—or available as a standalone app if you only want private
-                communication without installing the full Ivo workspace. Connect directly with
-                contacts and groups without third-party cloud servers.
-              </p>
-            </div>
-          </div>
-          <div class="shrink-0">
-            <a
-              href={withBase('/privacy')}
-              class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/10 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/15"
-            >
-              Explore Privacy &amp; Portal
-            </a>
+  <!-- ============ PILLARS ============ -->
+  <section class="border-y border-white/8 px-6 py-14">
+    <div class="mx-auto grid max-w-6xl gap-8 md:grid-cols-3">
+      {pillars.map((p, i) => (
+        <div data-reveal style={`--d:${i * 0.1}s`} class="flex gap-4">
+          <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/5 text-[#a78bfa]">
+            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={p.icon} /></svg>
+          </span>
+          <div>
+            <h2 class="text-base font-semibold text-white">{p.title}</h2>
+            <p class="mt-1.5 text-sm leading-relaxed text-zinc-400">{p.text}</p>
           </div>
         </div>
-      </div>
+      ))}
     </div>
   </section>
 
-  <!-- Core Features Grid (Static HTML) -->
-  <section class="border-t border-white/8 bg-[#0d0e14]/50 px-6 py-20">
-    <div class="mx-auto max-w-6xl">
-      <div class="mb-12 max-w-2xl">
-        <h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">
-          Built for speed, privacy, and flow.
-        </h2>
-        <p class="mt-3 text-zinc-400">
-          Every millisecond counts. Ivo is engineered in native code for Windows so your workflow
-          never waits on a browser runtime.
-        </p>
-      </div>
-
-      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {FEATURES.map((feature) => (
-          <article class="glass-panel rounded-2xl p-6 transition-colors hover:border-white/15">
-            <div class="mb-3 flex items-center justify-between">
-              <span class="text-xs font-semibold uppercase tracking-wider text-[#ff6363]">
-                {feature.category}
-              </span>
-              {feature.badge && (
-                <span class="rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-[11px] font-medium text-zinc-300">
-                  {feature.badge}
-                </span>
-              )}
-            </div>
-            <h3 class="text-lg font-semibold text-white">{feature.title}</h3>
-            <p class="mt-2 text-sm leading-relaxed text-zinc-400">{feature.description}</p>
-          </article>
+  <!-- ============ WORKS WITH ============ -->
+  <section class="py-12" aria-label="Works with">
+    <p class="eyebrow text-center">Works with the models and tools you already use</p>
+    <div class="marquee mt-6">
+      <div class="marquee-track px-4">
+        {PROVIDERS.map((p) => (
+          <span class="rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-sm text-zinc-300">{p}</span>
+        ))}
+        {PROVIDERS.map((p) => (
+          <span aria-hidden="true" class="rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-sm text-zinc-300">{p}</span>
         ))}
       </div>
     </div>
+  </section>
+
+  <!-- ============ QUICK ADD ============ -->
+  <FeatureRow eyebrow="Planner" title="One line is all it takes.">
+    <Fragment slot="text">
+      <p>Type a to-do the way you would say it. Ivo picks out the day, the priority, the tag, the list and the repeat, with no forms to fill in.</p>
+      <p>Reminders, repeating daily tasks that report back, and a morning briefing with the weather, your day and the news. All of it starts from a single line.</p>
+    </Fragment>
+    <div slot="extra" class="flex flex-wrap items-center gap-2 text-sm text-zinc-400">
+      <kbd class="keycap">Ctrl</kbd><kbd class="keycap">Alt</kbd><kbd class="keycap">N</kbd>
+      <span class="ml-1">captures from anywhere in Windows</span>
+    </div>
+    <QuickAddDemo client:visible />
+  </FeatureRow>
+
+  <!-- ============ MODELS ============ -->
+  <FeatureRow eyebrow="Every model" title="Your keys. Any model. One that works." flip>
+    <Fragment slot="text">
+      <p>Use your own keys, a gateway like OpenRouter, a model running on your PC, or the AI command-line tools you already have. Ivo never touches their sign-ins.</p>
+      <p>Auto tries them in order and falls back when one fails, whether that is a rate limit, no credit or an outage. A daily limit keeps spending in check.</p>
+    </Fragment>
+    <RoutingDemo client:visible />
+  </FeatureRow>
+
+  <!-- ============ AGENTS ============ -->
+  <FeatureRow eyebrow="Code mode and agents" title="An agent that asks first.">
+    <Fragment slot="text">
+      <p>Open a folder and the model can read, search, edit and run commands in it. You choose how much freedom it gets: plan only, check in, or work through it alone.</p>
+      <p>File tools never leave the workspace, every change shows a diff, and you can undo it.</p>
+    </Fragment>
+    <AgentDemo client:visible />
+  </FeatureRow>
+
+  <!-- ============ BLUB ============ -->
+  <FeatureRow eyebrow="Meet Blub" title="A very good assistant, built right in." flip>
+    <Fragment slot="text">
+      <p>Blub has a chat of her own and needs no model. She understands plain wording, reads your mood, and does things for you instead of just talking about them.</p>
+      <p>Calls, messages and weighty settings ask first. Everything else happens at once, with Undo.</p>
+    </Fragment>
+    <div slot="extra" class="flex items-center gap-5">
+      <Image src={blub} alt="Blub, Ivo's mascot: a purple egg-shaped creature with a glowing cyan visor." width={200} height={200} class="float-slow w-28 shrink-0 drop-shadow-[0_20px_40px_rgba(124,92,255,0.45)] sm:w-36" />
+      <ul class="space-y-1.5 text-sm text-zinc-300">
+        <li>Reminders, daily tasks and to-dos</li>
+        <li>Spotify, and Portal calls and messages</li>
+        <li>Any setting, any panel</li>
+        <li>Six personalities, or write your own</li>
+      </ul>
+    </div>
+    <BlubDemo client:visible blubSrc={blubSmall} />
+  </FeatureRow>
+
+  <!-- ============ PORTAL ============ -->
+  <FeatureRow eyebrow="Ivo Portal" title="Call your friends. Straight from your desk.">
+    <Fragment slot="text">
+      <p>Voice and video calls, sharp screen sharing and a messenger, all between you and the people you pick. Nothing of ours sits in the middle, and there is nothing to sign up for.</p>
+      <p>Save a friend after your first connection and later you just press Call. Ask Blub to message or ring anyone in your contacts. Portal is built into Ivo, and also comes as its own small app.</p>
+    </Fragment>
+    <div slot="extra" class="flex flex-wrap gap-3">
+      <a href={withBase('/portal')} class="btn-light">Meet Ivo Portal</a>
+    </div>
+    <PortalDemo client:visible iconSrc={portalSmall} />
+  </FeatureRow>
+
+  <!-- ============ PRIVACY ============ -->
+  <section class="border-t border-white/8 px-6 py-24 md:py-32">
+    <div class="mx-auto max-w-6xl">
+      <div data-reveal class="max-w-2xl">
+        <p class="eyebrow">Decentralized by design</p>
+        <h2 class="mt-3 text-3xl font-semibold leading-[1.1] tracking-tight text-white sm:text-5xl">Your data stays under your control.</h2>
+        <p class="mt-5 text-zinc-300">Ivo has no servers of its own, so there is nothing of yours for us to hold. Here is how it works.</p>
+      </div>
+      <div class="mt-14 grid gap-4 lg:grid-cols-5">
+        <div data-reveal class="lg:col-span-2"><DataFlow client:visible /></div>
+        <div class="grid gap-4 lg:col-span-3">
+          <div data-reveal style="--d:.1s"><MaskDemo client:visible /></div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div data-reveal style="--d:.15s"><LockDemo client:visible /></div>
+            <div data-reveal style="--d:.2s" class="glass-panel rounded-2xl p-6">
+              <h3 class="text-base font-semibold text-white">You hold the keys</h3>
+              <ul class="mt-4 space-y-2.5 text-sm leading-relaxed text-zinc-300">
+                <li>API keys are stored encrypted on your PC</li>
+                <li>Agents can never leave their workspace</li>
+                <li>Incognito chats save and remember nothing</li>
+                <li>Dictation, voices and OCR run on your PC</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-8">
+        <a href={withBase('/privacy')} class="btn-ghost">Every network service, listed</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXTEND ============ -->
+  <section class="border-t border-white/8 px-6 py-24 md:py-32">
+    <div class="mx-auto max-w-6xl">
+      <div data-reveal class="max-w-2xl">
+        <p class="eyebrow">Plugs into everything</p>
+        <h2 class="mt-3 text-3xl font-semibold leading-[1.1] tracking-tight text-white sm:text-5xl">Plugins, MCP, webhooks and Spotify.</h2>
+        <p class="mt-5 text-zinc-300">Ivo grows with the way you work: add a tool, connect a service, post to a channel or sign in to Spotify.</p>
+      </div>
+      <div data-reveal style="--d:.1s" class="mt-12"><ExtendDemo client:visible /></div>
+      <div class="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        {[
+          ['Plugins', 'A folder with a plugin.json adds tools that run any script or program, and can show its own HTML panel. No compiling.'],
+          ['MCP, skills, agents', 'MCP servers use the same JSON as Claude Desktop. Skills are SKILL.md folders, and sub-agents are plain Markdown files.'],
+          ['Webhooks', 'Post reminders, task results, the morning briefing and finished focus sessions to Slack, Discord, Teams, Google Chat or any URL.'],
+          ['Spotify', 'Sign in once with your own account (OAuth), then play, queue, skip and read lyrics. Controlling playback needs Premium.'],
+        ].map(([title, text], i) => (
+          <article data-reveal style={`--d:${i * 0.08}s`} class="glass-panel card-hover rounded-2xl p-6">
+            <h3 class="text-base font-semibold text-white">{title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-zinc-400">{text}</p>
+          </article>
+        ))}
+      </div>
+      <p class="mt-6 text-sm text-zinc-400">Connections also cover GitHub, GitLab, Notion, Figma, YouTube, Reddit and Google Tasks.</p>
+    </div>
+  </section>
+
+  <!-- ============ WIDGETS ============ -->
+  <section class="border-t border-white/8 px-6 py-24 md:py-32">
+    <div class="mx-auto max-w-6xl">
+      <div data-reveal class="max-w-2xl">
+        <p class="eyebrow">On your desktop</p>
+        <h2 class="mt-3 text-3xl font-semibold leading-[1.1] tracking-tight text-white sm:text-5xl">Small things, always alive.</h2>
+        <p class="mt-5 text-zinc-300">Widgets sit on your desktop behind your windows: a focus timer, habits, now playing and reminders.</p>
+      </div>
+      <div data-reveal style="--d:.1s" class="mt-12"><Widgets /></div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="border-t border-white/8 px-6 py-24">
+    <div class="mx-auto max-w-3xl">
+      <p class="eyebrow text-center">Questions</p>
+      <h2 class="mt-3 text-center text-3xl font-semibold tracking-tight text-white sm:text-4xl">Before you download.</h2>
+      <div class="mt-10 divide-y divide-white/10 rounded-2xl border border-white/10 bg-white/[0.02]">
+        {faqs.map((f) => (
+          <details class="group px-6 py-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-medium text-white">
+              {f.q}
+              <span aria-hidden="true" class="text-zinc-400 transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-zinc-300">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FINAL CTA ============ -->
+  <section class="relative isolate overflow-hidden border-t border-white/8 px-6 py-32 text-center">
+    <div aria-hidden="true" class="stripes absolute inset-x-0 bottom-0 -z-10 h-full opacity-50"></div>
+    <h2 class="text-gradient mx-auto max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-6xl">Ready when you are.</h2>
+    <p class="mx-auto mt-5 max-w-xl text-zinc-300">Download Ivo, add a key or point it at a model on your PC, and press Ctrl + Shift + Space.</p>
+    <div class="mt-9 flex flex-wrap items-center justify-center gap-3">
+      <a href={withBase('/download')} class="btn-light">Download for Windows</a>
+      <a href={withBase('/docs/getting-started')} class="btn-ghost">Read the guide</a>
+    </div>
+    <p class="mt-5 font-mono text-xs text-zinc-400">{PRODUCT_META.minOs} · {PRODUCT_META.architecture}</p>
   </section>
 </BaseLayout>

@@ -1,38 +1,40 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import InteractiveTiltCard from '../components/InteractiveTiltCard';
 import { FEATURES } from '../data/product';
+
+const labels: Record<string, string> = {
+  workspace: 'Workspace',
+  privacy: 'Privacy',
+  ecosystem: 'Ecosystem',
+  models: 'Models',
+};
 ---
 
 <BaseLayout
-  title="Features — Ivo"
-  description="Explore Ivo's native Windows command palette, window tiling, encrypted clipboard, and extensible workflows."
+  title="Features: Ivo"
+  description="Chat with any model, an agent for your code, a planner, Blub the companion, and Portal calls, all in one Windows app."
 >
-  <section class="mx-auto max-w-6xl px-6 py-20">
+  <section class="relative mx-auto max-w-6xl px-6 py-20">
     <div class="max-w-2xl">
-      <h1 class="text-gradient text-4xl font-bold tracking-tight sm:text-5xl">Features</h1>
-      <p class="mt-4 text-lg text-zinc-400">
-        Designed for keyboard-first power users on Windows. Every feature runs locally with native
-        performance.
+      <p class="eyebrow">Features</p>
+      <h1 class="text-gradient mt-3 text-4xl font-semibold tracking-tight sm:text-6xl">Everything on your desk.</h1>
+      <p class="mt-5 text-lg text-zinc-300">
+        Chat, code, planning, voice and calls in one Windows app, with your own keys and your data on your PC.
       </p>
     </div>
 
-    <div class="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-      {FEATURES.map((feature, idx) => (
-        <InteractiveTiltCard client:visible className="rounded-2xl p-7" delay={idx * 0.04}>
+    <div class="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {FEATURES.map((feature) => (
+        <article class="glass-panel card-hover rounded-2xl p-7">
           <div class="mb-3 flex items-center justify-between">
-            <span class="text-xs font-semibold uppercase tracking-wider text-[#22d3ee]">
-              {feature.category}
-            </span>
+            <span class="eyebrow">{labels[feature.category]}</span>
             {feature.badge && (
-              <span class="rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-xs text-zinc-300">
-                {feature.badge}
-              </span>
+              <span class="rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-xs text-zinc-300">{feature.badge}</span>
             )}
           </div>
           <h2 class="text-xl font-semibold text-white">{feature.title}</h2>
           <p class="mt-2.5 text-sm leading-relaxed text-zinc-400">{feature.description}</p>
-        </InteractiveTiltCard>
+        </article>
       ))}
     </div>
   </section>

@@ -1,42 +1,49 @@
 ---
 title: Getting Started with Ivo
-description: Set up Ivo on Windows 10/11, configure model providers or local AI, and explore Chat, Code, Blub, and Portal.
+description: Install Ivo on Windows 10 or 11, add a model, and take a first look at Chat, Code, Blub and Portal.
 order: 1
 ---
 
 # Getting Started with Ivo
 
-Ivo is a **local-first AI workspace and developer studio** for Windows 10 and Windows 11. It combines multi-model AI chat, a full Code workspace, offline assistance via **Blub**, private P2P messaging via **Portal**, and a built-in productivity suite.
+Ivo is an **AI desk for Windows**. It combines chat with any model, a light code workspace with an agent, a planner, a companion called **Blub**, and **Portal** for calls and messages.
 
-## 1. Installation
+## 1. Install
 
-1. Download the latest signed installer from the [Download](/ivo-website/download) page.
-2. Run `IvoSetup.exe` (native **x64** and **ARM64** builds included).
-3. Launch Ivo—the 4-facet crystal splash plays and opens your workspace.
+1. Download the latest installer from the [Download](/ivo-website/download) page.
+2. Run it. Ivo installs for every user and needs no extra software. It works on Windows 10 (1809 or later) and Windows 11, 64-bit.
+3. Launch Ivo. The four-facet crystal logo plays, and your desk opens.
 
-## 2. Configure Models & Gateways
+Windows may say the publisher is unknown. Choose **More info**, then **Run anyway**.
 
-Open **Settings → Models** to connect your preferred AI providers:
+## 2. Add a model
 
-- **API Keys**: OpenAI, Anthropic, Gemini, or local models (Ollama / ONNX).
-- **Gateways**: OpenRouter, Vercel AI Gateway, or Requesty.
-- **Routing & Spending**: Configure automatic fallbacks, key pools, and daily spending budgets.
-- **Scan this PC**: Automatically detect installed CLI tools like **Claude Code** and **Copilot CLI**.
+Open **Settings** and pick one of these:
 
-## 3. Core Modes & Features
+- **API keys**: OpenAI, Anthropic, Gemini, Groq, Mistral, DeepSeek, xAI and more.
+- **Gateways**: OpenRouter, Vercel AI Gateway, Requesty or your own.
+- **Models on your PC**: Ollama and LM Studio are found automatically.
+- **CLI tools**: Claude CLI, Copilot CLI, Gemini CLI and others, each with its own sign-in.
+- **Scan this PC**: finds the AI tools, keys, MCP servers and skills already on your PC and adds them in a click.
 
-### Chat & Code Modes
-- **Chat Mode**: Pick a model and choose a reasoning mode (`Quick answer`, `Think deeply`, `Plan first`, `Autopilot`, `Safe review`, `Research`). Type `/` for saved prompts.
-- **Code Mode**: Switch to the IDE layout with **Files | Chats | Git**, an integrated terminal, and side-by-side AI assistance.
+Choose **Auto** to let Ivo pick a model that works and fall back to the next when one fails.
 
-### Blub (Offline Built-in Assistant)
-Blub lives right inside Ivo and works even **without an internet connection**. Ask Blub how any feature in Ivo works or say `"show me around"` for an interactive tour.
+## 3. A first tour
 
-### Portal (Private P2P Messaging)
-Open **Portal** from the sidebar to connect directly with contacts, create groups, and chat privately without routing messages through third-party clouds.
+### Chat and Code
 
-### Built-in Productivity Suite
-- **To-do**: Add tasks with natural-language tags like `Call mom tomorrow 6pm !high #family ~Home`.
-- **Daily Tasks & Morning Briefing**: Schedule recurring AI prompts and roll them into your 12pm briefing.
-- **Inbox, Calendar & Notes**: Unified feed for reminders and dev tasks, regional calendar support, and an auto-saving scratchpad.
-- **Focus Timer & Spotify**: Run 15m–60m focus sessions and control Spotify playback without leaving Ivo.
+Pick a model and a quick action (`Ctrl+1` to `Ctrl+6`), or type `/` for saved prompts. Switch to **Code** in the title bar for files, an editor, terminals and Git, with a chat docked beside them. Open a folder and the model becomes an agent that works inside it.
+
+### Blub
+
+Blub is the companion at the top of your chat list. Ask her how anything in Ivo works, say "show me around", or tell her what to do: "remind me at 5 to call mom".
+
+### Planner
+
+- **To-dos**: type a line such as `Call mom tomorrow 6pm !high #family ~Home`.
+- **Daily tasks and the morning briefing**: schedule a prompt to run on its own and arrive in your inbox. The briefing arrives at the time you set (08:00 by default).
+- **Focus timer**: 15, 25, 45 or 60 minute sessions with a weekly record.
+
+### Portal
+
+Open **Portal** from the rail to chat, call and share your screen with other Ivo or Portal users. Calls go straight between the two PCs.
