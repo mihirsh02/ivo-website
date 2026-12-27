@@ -16,6 +16,17 @@ test.describe('Ivo Website Quality Gates', () => {
     });
   }
 
+  test('loads the site stylesheet from the GitHub Pages base path', async ({ page }) => {
+    const stylesheetResponse = page.waitForResponse((response) =>
+      response.request().resourceType() === 'stylesheet' &&
+      new URL(response.url()).pathname.startsWith('/ivo-website/_astro/'),
+    );
+
+    await page.goto('./');
+
+    expect((await stylesheetResponse).status()).toBe(200);
+  });
+
   test('home page leads with the product promise', async ({ page }) => {
     await page.goto('./');
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Your AI desk');

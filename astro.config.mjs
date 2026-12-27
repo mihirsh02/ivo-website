@@ -7,7 +7,7 @@ import tailwindcss from '@tailwindcss/vite';
 // Configure site and base for GitHub Pages or custom domain.
 // Override via SITE_URL and BASE_PATH environment variables in CI if needed.
 const site = process.env.SITE_URL || 'https://mihirsh02.github.io';
-const base = process.env.BASE_PATH || '/ivo';
+const base = process.env.BASE_PATH || '/ivo-website';
 
 export default defineConfig({
   site,
